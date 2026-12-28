@@ -24,7 +24,7 @@ public class PrimeiraClasseJava {
 	String nome = "Enzo Costa";
 	String cpf = "12345678910";
 	String endereco = "Rua 10, n 400. Bairro Juci.";
-	String telefone = "85999999999";		
+	String telefone = "85999999998";		
 	
 
 	
