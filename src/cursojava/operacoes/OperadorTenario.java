@@ -13,16 +13,18 @@ public class OperadorTenario {
 
 		media = (nota1 + nota2 + nota3 + nota4) / 4;
 
-		if (media >= 7) {
-			//System.out.println("Aluno aprovado! " + media);
-		} else if (media >= 4 && media < 7) {
-			//System.out.println("Aluno em recuperação! " + media);
-		} else {
-			//System.out.println("Aluno reprovado! " + media);
-		}
+		// if (media >= 7) {
+		// System.out.println("Aluno aprovado! " + media);
+		// } else if (media >= 4 && media < 7) {
+		// System.out.println("Aluno em recuperação! " + media);
+		// } else {
+		// System.out.println("Aluno reprovado! " + media);
+		// }
 
 		String saidaResultado;
-		saidaResultado = media >= 7 ? "Aluno Aprovado " : (media >= 4 && media < 7) ? "Aluno em recuperação" : "Aluno Reprovado ";
-		System.out.println(saidaResultado);}
+		saidaResultado = media >= 7 ? "Aluno Aprovado "
+				: (media >= 4 && media < 7) ? "Aluno em recuperação" : "Aluno Reprovado ";
+		System.out.println(saidaResultado);
+	}
 
 }
