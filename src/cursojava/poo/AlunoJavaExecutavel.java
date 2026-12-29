@@ -20,9 +20,17 @@ public class AlunoJavaExecutavel {
 		String escola = JOptionPane.showInputDialog("Nome da escola? ");
 		String serie = JOptionPane.showInputDialog("Serie atual? ");
 		String rg = JOptionPane.showInputDialog("Registro geral? ");
+		
+		String disciplina1 = JOptionPane.showInputDialog("Qual a disciplina 1? ");
 		String nota1 = JOptionPane.showInputDialog("Nota 1? ");
+		
+		String disciplina2 = JOptionPane.showInputDialog("Qual a disciplina 2? ");
 		String nota2 = JOptionPane.showInputDialog("Nota 2? ");
+		
+		String disciplina3 = JOptionPane.showInputDialog("Qual a disciplina 3? ");
 		String nota3 = JOptionPane.showInputDialog("Nota 3? ");
+		
+		String disciplina4 = JOptionPane.showInputDialog("Qual a disciplina 4? ");
 		String nota4 = JOptionPane.showInputDialog("Nota 4? ");
 		
 		Aluno aluno1 = new Aluno();
@@ -37,10 +45,16 @@ public class AlunoJavaExecutavel {
 		aluno1.setNomeEscola(escola);
 		aluno1.setSerieMatriculado(serie);
 		aluno1.setRegistroGeral(rg);
+		
 		aluno1.setNota1(Double.parseDouble(nota1));
 		aluno1.setNota2(Double.parseDouble(nota2));
 		aluno1.setNota3(Double.parseDouble(nota3));
 		aluno1.setNota4(Double.parseDouble(nota4));
+		
+		aluno1.setDisciplina1(disciplina1);
+		aluno1.setDisciplina2(disciplina2);
+		aluno1.setDisciplina3(disciplina3);
+		aluno1.setDisciplina4(disciplina4);
 		
 		System.out.println("Nome do aluno é: " + aluno1.getnome());
 		System.out.println("Sua idade é: " + aluno1.getIdade());

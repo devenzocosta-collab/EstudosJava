@@ -1,7 +1,5 @@
 package cursojava.poo;
 
-import javax.swing.JOptionPane;
-
 public class EqualseHashCode {
 
 	public static void main(String[] args) {
