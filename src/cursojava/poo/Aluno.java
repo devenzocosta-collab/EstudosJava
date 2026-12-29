@@ -1,5 +1,7 @@
 package cursojava.poo;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class Aluno {
@@ -16,14 +18,14 @@ public class Aluno {
 	private String nomeEscola;
 	private String serieMatriculado;
 	
-	private Disciplina disciplina = new Disciplina();
+	private List<Disciplina> disciplinas = new ArrayList<Disciplina>();
 	
-	public void setDisciplina(Disciplina disciplina) {
-		this.disciplina = disciplina;
+	public List<Disciplina> getDisciplinas() {
+		return disciplinas;
 	}
-	
-	public Disciplina getDisciplina() {
-		return disciplina;
+
+	public void setDisciplinas(List<Disciplina> disciplinas) {
+		this.disciplinas = disciplinas;
 	}
 
 	public Aluno() {
@@ -126,8 +128,16 @@ public class Aluno {
 
 	// método que retorna a média do aluno
 	public double getMediaNota() {
-		return (disciplina.getNota1() + disciplina.getNota2() + disciplina.getNota3() + disciplina.getNota4()) / 4;
-	}
+		
+		double somaNotas = 0.0;
+		
+		for (Disciplina disciplina : disciplinas) {
+		
+			somaNotas += disciplina.getNota();
+		}
+		
+		return somaNotas / disciplinas.size();
+	} 
 
 	public boolean getAlunoAprovado() {
 		double media = this.getMediaNota();
@@ -170,7 +180,7 @@ public class Aluno {
 		return "Aluno [nome=" + nome + ", idade=" + idade + ", dataNascimento=" + dataNascimento + ", numeroCpf="
 				+ numeroCpf + ", nomePai=" + nomePai + ", nomeMae=" + nomeMae + ", dataMatricula=" + dataMatricula
 				+ ", registroGeral=" + registroGeral + ", nomeEscola=" + nomeEscola + ", serieMatriculado="
-				+ serieMatriculado + ", disciplina=" + disciplina + "]";
+				+ serieMatriculado + ", disciplina=" + "]";
 	}
 	
 	
