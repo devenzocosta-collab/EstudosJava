@@ -1,5 +1,7 @@
 package cursojava.poo;
 
+import java.util.Objects;
+
 public class Aluno {
 
 	// Atributos dos Alunos
@@ -173,7 +175,33 @@ public class Aluno {
 		} else {
 			return "Aluno reprovado";
 		}
-
+		
 	}
 
+	@Override
+	public String toString() {
+		return "Aluno [nome=" + nome + ", idade=" + idade + ", dataNascimento=" + dataNascimento + ", numeroCpf="
+				+ numeroCpf + ", nomePai=" + nomePai + ", nomeMae=" + nomeMae + ", dataMatricula=" + dataMatricula
+				+ ", registroGeral=" + registroGeral + ", nomeEscola=" + nomeEscola + ", serieMatriculado="
+				+ serieMatriculado + ", nota1=" + nota1 + ", nota2=" + nota2 + ", nota3=" + nota3 + ", nota4=" + nota4
+				+ "]";
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(nome, numeroCpf);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Aluno other = (Aluno) obj;
+		return Objects.equals(nome, other.nome) && Objects.equals(numeroCpf, other.numeroCpf);
+	}
+	
 }

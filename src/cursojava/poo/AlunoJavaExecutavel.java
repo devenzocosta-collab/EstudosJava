@@ -11,23 +11,36 @@ public class AlunoJavaExecutavel {
 		//Aluno1 é uma referencia para o objeto aluno
 		
 		String nome = JOptionPane.showInputDialog("Qual o nome do aluno? ");
+		String idade = JOptionPane.showInputDialog("Qual a sua idade? ");
+		String dataNascimento = JOptionPane.showInputDialog("Data de nascimento? ");
+		String pai = JOptionPane.showInputDialog("Nome do pai? ");
+		String cpf = JOptionPane.showInputDialog("Número de cpf? ");
+		String mae = JOptionPane.showInputDialog("Nome da mãe? ");
+		String matricula = JOptionPane.showInputDialog("Data da matricula? ");
+		String escola = JOptionPane.showInputDialog("Nome da escola? ");
+		String serie = JOptionPane.showInputDialog("Serie atual? ");
+		String rg = JOptionPane.showInputDialog("Registro geral? ");
+		String nota1 = JOptionPane.showInputDialog("Nota 1? ");
+		String nota2 = JOptionPane.showInputDialog("Nota 2? ");
+		String nota3 = JOptionPane.showInputDialog("Nota 3? ");
+		String nota4 = JOptionPane.showInputDialog("Nota 4? ");
 		
 		Aluno aluno1 = new Aluno();
 		
-		aluno1.setNome("João");
-		aluno1.setIdade(30);
-		aluno1.setDataNascimento("27/12/1997");
-		aluno1.setNomePai(null);
-		aluno1.setNumeroCpf("12345678910");
-		aluno1.setNomeMae("Marta Maria");
-		aluno1.setDataMatricula("29/12/2026");
-		aluno1.setNomeEscola("Roséo Landim");
-		aluno1.setSerieMatriculado("5 ano");
-		aluno1.setRegistroGeral("9599595995955");
-		aluno1.setNota1(9);
-		aluno1.setNota2(8);
-		aluno1.setNota3(6);
-		aluno1.setNota4(7);
+		aluno1.setNome(nome);
+		aluno1.setIdade(Integer.valueOf(idade));
+		aluno1.setDataNascimento(dataNascimento);
+		aluno1.setNomePai(pai);
+		aluno1.setNumeroCpf(cpf);
+		aluno1.setNomeMae(mae);
+		aluno1.setDataMatricula(matricula);
+		aluno1.setNomeEscola(escola);
+		aluno1.setSerieMatriculado(serie);
+		aluno1.setRegistroGeral(rg);
+		aluno1.setNota1(Double.parseDouble(nota1));
+		aluno1.setNota2(Double.parseDouble(nota2));
+		aluno1.setNota3(Double.parseDouble(nota3));
+		aluno1.setNota4(Double.parseDouble(nota4));
 		
 		System.out.println("Nome do aluno é: " + aluno1.getnome());
 		System.out.println("Sua idade é: " + aluno1.getIdade());
@@ -42,15 +55,11 @@ public class AlunoJavaExecutavel {
 		System.out.println("Média da nota: " + aluno1.getMediaNota());
 		System.out.println("O aluno está: " + (aluno1.getAlunoAprovado() ? "Aprovado" : "Reprovado"));
 		
+		System.out.println(aluno1.toString());
+		System.out.println("Média do aluno: " + aluno1.getMediaNota());
+		System.out.println("Resuldado do aluno: " + aluno1.getAlunoAprovado());
 		
-		
-		Aluno Aluno2 = new Aluno(); 
-		
-		Aluno Aluno3 = new Aluno(); 
-		
-		Aluno Aluno4 = new Aluno("Maria"); 
-		
-		Aluno Aluno5 = new Aluno("Enzo", 29);
-	}
+	
+}
 
 }
