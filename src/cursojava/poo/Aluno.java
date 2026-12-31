@@ -152,7 +152,9 @@ public class Aluno {
 		double media = this.getMediaNota();
 		if (media >= 7) {
 			return "Aluno aprovado";
-		} else {
+		}else if (media >= 5) {
+			return "Aluno em recuperação";
+		}else {
 			return "Aluno reprovado";
 		}
 		
