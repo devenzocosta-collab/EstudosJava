@@ -2,9 +2,12 @@ package cursojava.poo;
 
 import java.io.ObjectInputStream.GetField;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import javax.swing.JOptionPane;
+
+import cursojava.constantes.StatusAluno;
 
 public class AlunoJavaExecutavel {
 
@@ -12,15 +15,19 @@ public class AlunoJavaExecutavel {
 		// TODO Auto-generated method stub
 
 		List<Aluno> alunos = new ArrayList<Aluno>();
-
-		for (int qtd = 1; qtd <= 2; qtd++) {
+		
+		/* é uma lista que dentro dela temos uma chave que identifica uma sequencia de valores tambem*/
+		HashMap<String, List<Aluno>> maps = new HashMap<String, List<Aluno>>();
+		
+		
+		for (int qtd = 1; qtd <= 5; qtd++) {
 
 			// new aluno() é uma instância (criação de objeto)
 			// Aluno1 é uma referencia para o objeto aluno
 
 			String nome = JOptionPane.showInputDialog("Qual o nome do aluno " + qtd + "? ");
 			
-			  String idade = JOptionPane.showInputDialog("Qual a sua idade? "); String
+			  /*String idade = JOptionPane.showInputDialog("Qual a sua idade? "); String
 			  dataNascimento = JOptionPane.showInputDialog("Data de nascimento? "); String
 			  pai = JOptionPane.showInputDialog("Nome do pai? "); String cpf =
 			  JOptionPane.showInputDialog("Número de cpf? "); String mae =
@@ -28,18 +35,22 @@ public class AlunoJavaExecutavel {
 			  JOptionPane.showInputDialog("Data da matricula? "); String escola =
 			  JOptionPane.showInputDialog("Nome da escola? "); String serie =
 			  JOptionPane.showInputDialog("Serie atual? "); String rg =
-			  JOptionPane.showInputDialog("Registro geral? ");
+			  JOptionPane.showInputDialog("Registro geral? ");*/
 			 
 
 			Aluno aluno1 = new Aluno();
 
 			aluno1.setNome(nome);
-			
-			  aluno1.setIdade(Integer.valueOf(idade));
-			  aluno1.setDataNascimento(dataNascimento); aluno1.setNomePai(pai);
-			  aluno1.setNumeroCpf(cpf); aluno1.setNomeMae(mae);
-			  aluno1.setDataMatricula(matricula); aluno1.setNomeEscola(escola);
-			  aluno1.setSerieMatriculado(serie); aluno1.setRegistroGeral(rg);
+		
+			  /*aluno1.setIdade(Integer.valueOf(idade));
+			  aluno1.setDataNascimento(dataNascimento); 
+			  aluno1.setNomePai(pai);
+			  aluno1.setNumeroCpf(cpf); 
+			  aluno1.setNomeMae(mae);
+			  aluno1.setDataMatricula(matricula); 
+			  aluno1.setNomeEscola(escola);
+			  aluno1.setSerieMatriculado(serie); 
+			  aluno1.setRegistroGeral(rg);*/
 			 
 
 			for (int pos = 1; pos <= 1; pos++) {
@@ -72,7 +83,7 @@ public class AlunoJavaExecutavel {
 			}
 
 			
-			  System.out.println("Nome do aluno é: " + aluno1.getnome());
+			  /*System.out.println("Nome do aluno é: " + aluno1.getnome());
 			  System.out.println("Sua idade é: " + aluno1.getIdade());
 			  System.out.println("Data de nascimento: " + aluno1.getDataNascimento());
 			  System.out.println("Nome no pai: " + aluno1.getNomePai());
@@ -84,68 +95,52 @@ public class AlunoJavaExecutavel {
 			  aluno1.getSerieMatriculado()); System.out.println("Registro geral: " +
 			  aluno1.getRegistroGeral()); System.out.println("Média da nota: " +
 			  aluno1.getMediaNota()); System.out.println("O aluno está: " +
-			  (aluno1.getAlunoAprovado() ? "Aprovado" : "Reprovado"));
+			  (aluno1.getAlunoAprovado() ? "Aprovado" : "Reprovado"));*/
 			 
 
 			alunos.add(aluno1);
 
 		}
 
+		maps.put(StatusAluno.APROVADO, new ArrayList<Aluno>());
+		maps.put(StatusAluno.RECUPERACAO, new ArrayList<Aluno>());
+		maps.put(StatusAluno.REPROVADO, new ArrayList<Aluno>());
 		
-		  for (Aluno aluno : alunos) {
-		  
-		  if (aluno.getnome().equalsIgnoreCase("Enzo")) { alunos.remove(aluno); break;
-		  } else { System.out.println(aluno.toString());
-		  System.out.println("Média do aluno: " + aluno.getMediaNota());
-		  System.out.println("Resuldado do aluno: " + aluno.getAlunoAprovado2());
-		  System.out.println("-------------------------------------------------"); }
-		  
-		  }
-		  
-		  for (Aluno aluno : alunos) {
-		  System.out.println("Alunos que sobraram na lista");
-		  System.out.println(aluno.getnome()); System.out.println("Suas matérias são");
-		  
-		  for (Disciplina disciplina : aluno.getDisciplinas()) {
-		  System.out.println(disciplina.getDisciplina());
-		  
-		  }
-		  
-		  }
-		 
-
-		for (int pos = 0; pos < alunos.size(); pos++) {
-
-			Aluno aluno = alunos.get(pos);
+		
+		for (Aluno aluno : alunos) {
 			
-			if(aluno.getNome().equalsIgnoreCase("Enzo")) {
-				Aluno trocar = new Aluno();
-				trocar.setNome("Aluno foi trocado");
+			if (aluno.getAlunoAprovado2().equalsIgnoreCase(StatusAluno.APROVADO)) {
+				maps.get(StatusAluno.APROVADO).add(aluno);	
+			}else if 
+				(aluno.getAlunoAprovado2().equalsIgnoreCase(StatusAluno.RECUPERACAO)) {
+				maps.get(StatusAluno.RECUPERACAO).add(aluno);
 				
-				Disciplina disc = new Disciplina();
-				disc.setDisciplina("Geografia");
-				disc.setNota(9);
-				
-				trocar.getDisciplinas().add(disc);
-				
-				alunos.set(pos, trocar);
-				aluno = alunos.get(pos);
-				
-				
+			}else if (aluno.getAlunoAprovado2().equalsIgnoreCase(StatusAluno.REPROVADO)){ 	
+				maps.get(StatusAluno.REPROVADO).add(aluno);	
 			}
-
-			System.out.println(" Aluno = " + aluno.getNome());
-			System.out.println(" A média é = " + aluno.getMediaNota());
-			System.out.println(" O resultado = " + aluno.getAlunoAprovado2());
-			System.out.println("--------------------------------------------");
-
-			for (Disciplina disciplina : aluno.getDisciplinas()) {
-				System.out.println(" Disciplina = " + disciplina.getDisciplina() + " E nota = " + disciplina.getNota());
-
-			}
-
 		}
-
+		
+		System.out.println("-----------------------Lista de aprovados------------------------------");
+		
+		for (Aluno aluno : maps.get(StatusAluno.APROVADO)) {
+			System.out.println(" Resultado = " + aluno.getAlunoAprovado2() + " Nota = " + aluno.getMediaNota());
+			
+		}
+		
+        System.out.println("-----------------------Lista de Recuperação------------------------------");
+		
+		for (Aluno aluno : maps.get(StatusAluno.RECUPERACAO)) {
+			System.out.println(" Resultado = " + aluno.getAlunoAprovado2() + " Nota = " + aluno.getMediaNota());
+			
+		}
+		
+        System.out.println("-----------------------Lista de Reprovados------------------------------");
+		
+		for (Aluno aluno : maps.get(StatusAluno.REPROVADO)) {
+			System.out.println(" Resultado = " + aluno.getAlunoAprovado2() + " Nota = " + aluno.getMediaNota());
+			
+		}
+		
 	}
-
-}
+			
+	}

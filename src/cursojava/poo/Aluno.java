@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import cursojava.constantes.StatusAluno;
+
 public class Aluno {
 
 	// Atributos dos Alunos
@@ -151,11 +153,11 @@ public class Aluno {
 	public String getAlunoAprovado2() {
 		double media = this.getMediaNota();
 		if (media >= 7) {
-			return "Aluno aprovado";
+			return StatusAluno.APROVADO;
 		}else if (media >= 5) {
-			return "Aluno em recuperação";
+			return StatusAluno.RECUPERACAO;
 		}else {
-			return "Aluno reprovado";
+			return StatusAluno.REPROVADO;
 		}
 		
 	}
