@@ -14,6 +14,13 @@ public class AlunoJavaExecutavel {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 
+		
+		String login = JOptionPane.showInputDialog("Informe o login");
+		String senha = JOptionPane.showInputDialog("Informe a senha");
+		
+		if (login.equalsIgnoreCase("admin") && 
+		senha.equalsIgnoreCase("admin")) {
+		
 		List<Aluno> alunos = new ArrayList<Aluno>();
 		
 		/* é uma lista que dentro dela temos uma chave que identifica uma sequencia de valores tambem*/
@@ -123,7 +130,7 @@ public class AlunoJavaExecutavel {
 		System.out.println("-----------------------Lista de aprovados------------------------------");
 		
 		for (Aluno aluno : maps.get(StatusAluno.APROVADO)) {
-			System.out.println(" Resultado = " + aluno.getAlunoAprovado2() + " Nota = " + aluno.getMediaNota());
+			System.out.println("Nome = " + aluno.getNome() + " Resultado = " + aluno.getAlunoAprovado2() + " Nota = " + aluno.getMediaNota());
 			
 		}
 		
@@ -140,7 +147,9 @@ public class AlunoJavaExecutavel {
 			System.out.println(" Resultado = " + aluno.getAlunoAprovado2() + " Nota = " + aluno.getMediaNota());
 			
 		}
+	
+		}	
 		
-	}
-			
+	}	
+		
 	}
